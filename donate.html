@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="image/favicon.PNG" type="image/icon">
+
+  <title>New Tabernacle gospel Church</title>
+</head>
+
+<body>
+
+  <!--header-->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <a href="homepage.html">NTG <span>Church</span></a>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="homepage.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="social.html">Our Socials</a></li>
+        </ul>
+
+
+      </nav>
+
+    </div>
+
+    <section class="section1">
+      <div class="welcome-message1">
+        <p>Connect with Us!</p>
+        <h1>Share your insights, concerns and <span>suggestions</span> <br>
+          with us.</h1>
+      </div>
+
+    </section>
+  </header>
+  <i class="fas fa-bars menu" id="menuToggle"></i> <!-- Hamburger icon -->
+  <!-- Mobile Navbar -->
+  <div class="mobile-navbar" id="mobileNavbar">
+
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="social.html">Our Socials</a></li>
+    </ul>
+    <i class="fas fa-times menu close" id="menuClose"></i> <!-- Close icon -->
+
+  </div>
+
+  <!-- donation Form Section -->
+
+  <section class="donation-section">
+    <div class="donation-container">
+      <h2>Support Our Cause</h2>
+      <p>Your generosity helps us spread the gospel and serve our community.</p>
+
+      <form id="donationForm">
+        <label for="donorName">Full Name</label>
+        <input type="text" id="donorName" name="donorName" required>
+
+        <label for="donorEmail">Email Address</label>
+        <input type="email" id="donorEmail" name="donorEmail" required>
+
+        <label for="amount">Donation Amount</label>
+        <input type="number" id="amount" name="amount" min="100" required>
+
+        <label for="currency">Currency</label>
+        <select id="currency" name="currency">
+          <option value="USD">USD</option>
+          <option value="NGN" selected>NGN</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="KES">KES</option>
+          <option value="GHS">GHS</option>
+          <option value="ZAR">ZAR</option>
+        </select>
+
+        <button type="submit">Donate Now</button>
+      </form>
+    </div>
+  </section>
+  <section class="testimonial-section">
+    <h2>What People Are Saying</h2>
+    <div class="testimonial-slider">
+      <button class="arrow left" id="prevBtn">&#10094;</button>
+      <div class="testimonial-container" id="testimonialContainer">
+        <!-- Testimonials will be injected here -->
+      </div>
+      <button class="arrow right" id="nextBtn">&#10095;</button>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="small-container">
+      <div class="row">
+        <div class="footer-col-1">
+          <h3>Download Our App</h3>
+          <p>Available in iOS and Google Playstore</p>
+          <div class="app-logo">
+            <img src="image/play-store.png" alt="" />
+            <img src="image/app-store.png" alt="" />
+          </div>
+        </div>
+        <div class="footer-col-4">
+          <h3>Follow us</h3>
+          <ul>
+            <li>Facebook</li>
+            <li>X Twitter</li>
+            <li>Instagram</li>
+
+          </ul>
+        </div>
+      </div>
+      <hr />
+      <p class="Copyright">Copyright &copy; 2025 NTG Foundation</p>
+    </div>
+  </div>
+
+  <script>
+    const testimonials = [
+      { name: "Amina, Lagos", message: "NTG helped me start my tailoring business!" },
+      { name: "Chinedu, Abuja", message: "The scholarship changed my life." },
+      { name: "Grace, Port Harcourt", message: "Volunteering here gave me purpose." },
+      { name: "Tunde, Ibadan", message: "I found hope through NTG's outreach." },
+      { name: "Ngozi, Enugu", message: "The women's program empowered me." },
+      { name: "Samuel, Jos", message: "I now mentor youth thanks to NTG." },
+      { name: "Fatima, Kano", message: "Their support helped me finish school." },
+      { name: "Emeka, Owerri", message: "I got a job through their skills training." },
+      { name: "Blessing, Benin", message: "I feel part of a real community." },
+      { name: "Yusuf, Ilorin", message: "NTG gave me a second chance." }
+    ];
+
+    const container = document.getElementById("testimonialContainer");
+    let currentIndex = 0;
+
+    function renderTestimonial(index) {
+      const testimonial = testimonials[index];
+      container.innerHTML = `
+      <div class="testimonial-card">
+        <p>"${testimonial.message}"</p>
+        <h4>- ${testimonial.name}</h4>
+      </div>
+    `;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+      renderTestimonial(currentIndex);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % testimonials.length;
+      renderTestimonial(currentIndex);
+    });
+
+    // Auto-rotate every 6 seconds
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % testimonials.length;
+      renderTestimonial(currentIndex);
+    }, 6000);
+
+    // Initial render
+    renderTestimonial(currentIndex);
+  </script>
+
+
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+  <script>
+    document.getElementById("donationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("donorName").value;
+      const email = document.getElementById("donorEmail").value;
+      const amount = document.getElementById("amount").value;
+      const currency = document.getElementById("currency").value;
+
+      FlutterwaveCheckout({
+        public_key: "FLWPUBK_TEST-9eb360504c1d7ff34c6befc2091b26d1-X",
+        tx_ref: "donation-" + Date.now(),
+        amount: amount,
+        currency: currency,
+        payment_options: "card,banktransfer,ussd",
+        customer: {
+          email: email || "donor@example.com",
+          name: name || "Anonymous Donor",
+        },
+        callback: function (data) {
+          console.log(data);
+        },
+        onclose: function () {
+          alert("Donation window closed.");
+        },
+        customizations: {
+          title: "Donate to NTG Foundation",
+          description: "Thank you for supporting our mission!",
+          logo: "image/favicon.PNG"
+        },
+        redirect_url: "thank-you.html"
+      });
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
